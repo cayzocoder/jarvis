@@ -1,0 +1,353 @@
+/* FONTLAR */
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100;200;300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
+
+/* O'ZGARUVCHILAR */
+:root {
+  --primary: #00e5ff;
+  --secondary: #006064;
+  --accent: #00bcd4;
+  --text: #e0f7fa;
+  --dark: #001215;
+  --shadow: 0 8px 32px rgba(0, 188, 212, 0.2);
+}
+
+/* UMUMIY STILLAR */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Space Grotesk", "Roboto Mono", monospace;
+}
+
+body {
+  background: linear-gradient(
+    135deg, 
+    var(--dark), 
+    #001f25, 
+    #00343f,
+    #002a33,
+    var(--dark)
+  );
+  background-size: 400% 400%;
+  animation: bgGradient 18s ease infinite;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@keyframes bgGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ASOSIY KONTENT */
+.main {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+  text-align: center;
+  position: relative;
+}
+
+.main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 30%, rgba(0, 234, 255, 0.1) 0%, transparent 40%);
+  z-index: -1;
+}
+
+/* RASM KONTAINERI */
+.image-container {
+  padding: 25px;
+  background: rgba(0, 40, 45, 0.3);
+  border-radius: 20px;
+  box-shadow: 
+    var(--shadow),
+    inset 0 0 20px rgba(0, 188, 212, 0.1);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 234, 255, 0.15);
+  max-width: 95%;
+  margin: 0 auto;
+}
+
+.image-container:hover {
+  transform: scale(1.03) translateY(-5px);
+  box-shadow: 
+    0 12px 40px rgba(0, 188, 212, 0.3),
+    inset 0 0 25px rgba(0, 188, 212, 0.15);
+}
+
+.image-container .image img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 15px;
+  box-shadow: 0 10px 35px rgba(0, 188, 212, 0.4);
+  transition: transform 0.5s ease;
+  display: block;
+  margin: 0 auto;
+}
+
+.image-container:hover .image img {
+  transform: scale(1.02);
+}
+
+.image-container h1 {
+  color: var(--primary);
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 20px 0 10px;
+  text-shadow: 0 0 15px rgba(0, 234, 255, 0.5);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.image-container p {
+  color: #b2ebf2;
+  font-size: clamp(14px, 2.5vw, 16px);
+  margin-bottom: 30px;
+  line-height: 1.6;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* KIRITISH MAYDONI */
+.input-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.input {
+  display: flex;
+  align-items: center;
+  width: 90%;
+  max-width: 450px;
+  height: 60px;
+  border-radius: 30px;
+  background: rgba(0, 40, 45, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 234, 255, 0.3);
+  padding: 0 20px;
+  box-shadow: 
+    0 5px 20px rgba(0, 234, 255, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.input:focus-within {
+  box-shadow: 
+    0 8px 30px rgba(0, 234, 255, 0.3),
+    inset 0 1px 3px rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+  border-color: rgba(0, 234, 255, 0.5);
+}
+
+.talk {
+  background: transparent;
+  border: none;
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  color: #aed0d0;
+}
+
+.talk:hover {
+  transform: scale(1.15);
+  background: rgba(0, 234, 255, 0.1);
+  color: var(--primary);
+}
+
+.talk i {
+  font-size: 22px;
+  transition: all 0.3s ease;
+}
+
+.content {
+  color: var(--text);
+  font-size: 16px;
+  flex: 1;
+  text-align: left;
+  padding-left: 15px;
+  background: transparent;
+  border: none;
+  outline: none;
+  height: 100%;
+}
+
+/* TIL TANLASH MENYUSI */
+.language-menu {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.hamburger-btn {
+  background: rgba(0, 188, 212, 0.2);
+  border: 1px solid rgba(0, 234, 255, 0.3);
+  color: #e0f7fa;
+  padding: 10px 15px;
+  border-radius: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.hamburger-btn:hover {
+  background: rgba(0, 188, 212, 0.3);
+  transform: scale(1.05);
+}
+
+.current-language {
+  font-weight: bold;
+}
+
+.language-dropdown {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 300px;
+  background: rgba(0, 40, 45, 0.9);
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  display: none;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 234, 255, 0.2);
+}
+
+.language-menu.active .language-dropdown {
+  display: block;
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 15px 10px 35px;
+  border-radius: 20px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0f7fa;
+  outline: none;
+  font-family: inherit;
+}
+
+.search-box i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #b2ebf2;
+}
+
+.language-list {
+  max-height: 400px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.language-item {
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.language-item:hover {
+  background: rgba(0, 188, 212, 0.2);
+}
+
+.language-item.active {
+  background: rgba(0, 188, 212, 0.3);
+  font-weight: bold;
+}
+
+.language-flag {
+  width: 20px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* DEKORATIV ELEMENTLAR */
+.floating {
+  position: absolute;
+  opacity: 0.3;
+  z-index: -1;
+  animation: float 15s infinite linear;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* YUKLASH ANIMATSIYASI */
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.loading {
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+/* RESPONSIVLIK */
+@media (max-width: 768px) {
+  .image-container {
+    padding: 20px;
+    width: 95%;
+  }
+  
+  .input {
+    height: 50px;
+    max-width: 350px;
+  }
+  
+  .language-dropdown {
+    width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .language-dropdown {
+    width: 250px;
+    left: -50px;
+  }
+  
+  .hamburger-btn {
+    padding: 8px 12px;
+  }
+}

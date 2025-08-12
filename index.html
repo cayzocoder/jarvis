@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS - Ko'p Tillarda Virtual Yordamchi</title>
+    <link rel="shortcut icon" href="avatar.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100;200;300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Til tanlash menyusi -->
+    <div class="language-menu">
+        <button class="hamburger-btn">
+            <i class="fas fa-globe"></i>
+            <span class="current-language">UZ</span>
+        </button>
+        <div class="language-dropdown">
+            <div class="search-box">
+                <input type="text" placeholder="Til qidirish...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="language-list">
+                <!-- Tillar JavaScript orqali qo'shiladi -->
+            </div>
+        </div>
+    </div>
+
+    <section class="main">
+        <div class="floating" style="top: 10%; left: 5%; font-size: 24px;">✧</div>
+        <div class="floating" style="top: 80%; left: 85%; font-size: 30px;">✦</div>
+        
+        <div class="image-container">
+            <div class="image">
+                <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cmkwNHBrdmF6bDc2MHp1a3ZheWVoems0d2FhMW11dXlqZW15dzNweSZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/l4XfgLyXAnyzCh7vfY/giphy.gif" alt="JARVIS tasviri">
+            </div>
+            <h1>J A R V I S</h1>
+            <p id="greeting-text">Men Virtual Yordamchi JARVISman, Sizga qanday yordam bera olaman?</p>
+            
+            <div class="info-box">
+                <p><i class="fas fa-lightbulb"></i> <span class="highlight" id="commands-text">Buyruqlar:</span> "Vaqt necha?", "Ob-havo", "Youtube-ga o't"</p>
+            </div>
+        </div>
+        
+        <div class="input-container">
+            <div class="input">
+                <button class="talk" title="Gapirish uchun bosing"><i class="fas fa-microphone-alt"></i></button>
+                <h1 class="content" id="listen-text"> Gapirish uchun bosing</h1>
+            </div>
+        </div>
+    </section>
+    
+    <script src="app.js"></script>
+</body>
+
+</html>
